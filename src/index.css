@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+input {
+    background-color: white;
+    accent-color: red;
+    border: 1px solid #ccc;
+    color: #ccc;
+}
