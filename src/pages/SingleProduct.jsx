@@ -3,7 +3,6 @@ import axios from "axios";
 import { useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { useState } from "react";
-import Loading from "../assets/loading4.webm";
 import BreadCrums from "../components/BreadCrums";
 import { IoCartOutline, IoHeartOutline } from "react-icons/io5";
 import { useCart } from "../context/CartContext";
@@ -22,7 +21,7 @@ const SingleProduct = () => {
       setLoading(true);
       setError(null);
       const res = await axios.get(
-        `http://fakestoreapiserver.reactbd.org/api/products/${param._id}`
+        `https://fakestoreapiserver.reactbd.org/api/products/${param._id}`
       );
 
       let product;
@@ -57,7 +56,6 @@ const SingleProduct = () => {
 
     addToCart(singleProduct, selectedSize, quantity);
     
-    
     // Optional: Reset quantity after adding to cart
     setQuantity(1);
   };
@@ -66,19 +64,18 @@ const SingleProduct = () => {
     getSingleProduct();
   }, [param._id]);
 
-  if (loading) {
-    return (
-      <div className="flex justify-center items-center h-[300px] sm:h-[350px] md:h-[400px]">
-        <video
-          muted
-          autoPlay
-          loop
-          className="w-full max-w-[200px] sm:max-w-[250px] md:max-w-[300px]"
-        >
-          <source src={Loading} type="video/webm" />
-        </video>
+  // Loading Spinner Component
+  const LoadingSpinner = () => (
+    <div className="flex justify-center items-center h-[300px] sm:h-[350px] md:h-[400px]">
+      <div className="text-center">
+        <div className="animate-spin rounded-full h-16 w-16 border-4 border-red-500 border-t-transparent mx-auto mb-4"></div>
+        <p className="text-gray-600 text-lg">Loading product details...</p>
       </div>
-    );
+    </div>
+  );
+
+  if (loading) {
+    return <LoadingSpinner />;
   }
 
   if (error) {
