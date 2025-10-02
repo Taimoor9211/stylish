@@ -1,7 +1,6 @@
 import { useContext, useEffect, useState } from "react";
 import { DataContext } from "../context/DataContext";
 import FilterSection from "../components/FilterSection";
-import Loading from "../assets/loading4.webm";
 import ProductCard from "../components/ProductCard";
 import { FiFilter } from "react-icons/fi";
 import Pagination from "../components/Pagination";
@@ -62,6 +61,16 @@ const Products = () => {
   const pageHandler = (selectedPage) => {
     setPage(selectedPage);
   };
+
+  // Loading Spinner Component
+  const LoadingSpinner = () => (
+    <div className="flex justify-center items-center h-[300px] sm:h-[350px] md:h-[400px]">
+      <div className="text-center">
+        <div className="animate-spin rounded-full h-16 w-16 border-4 border-red-500 border-t-transparent mx-auto mb-4"></div>
+        <p className="text-gray-600 text-lg">Loading amazing products...</p>
+      </div>
+    </div>
+  );
 
   return (
     <div>
@@ -168,16 +177,7 @@ const Products = () => {
             </div>
           </div>
         ) : (
-          <div className="flex justify-center items-center h-[300px] sm:h-[350px] md:h-[400px]">
-            <video
-              muted
-              autoPlay
-              loop
-              className="w-full max-w-[200px] sm:max-w-[250px] md:max-w-[300px]"
-            >
-              <source src={Loading} type="video/webm" />
-            </video>
-          </div>
+          <LoadingSpinner />
         )}
       </div>
     </div>

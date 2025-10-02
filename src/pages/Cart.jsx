@@ -1,9 +1,7 @@
-// components/Cart.js
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useCart } from "../context/CartContext";
 import { FaRegTrashAlt, FaCheckCircle, FaShippingFast, FaBox } from "react-icons/fa";
 import { MdDeliveryDining, MdPayment } from "react-icons/md";
-import emptyCart from "../assets/empty-cart.png";
 import { useNavigate } from "react-router-dom";
 import { LuNotebookText } from "react-icons/lu";
 import { GiShoppingBag } from "react-icons/gi";
@@ -319,7 +317,7 @@ const Cart = ({ location, getLocation }) => {
   };
 
   // Auto-fill location data when available
-  React.useEffect(() => {
+  useEffect(() => {
     if (location) {
       setDeliveryInfo((prev) => ({
         ...prev,
@@ -335,7 +333,7 @@ const Cart = ({ location, getLocation }) => {
   }, [location]);
 
   // Auto-fill user data
-  React.useEffect(() => {
+  useEffect(() => {
     if (user?.fullName) {
       setDeliveryInfo((prev) => ({
         ...prev,
@@ -348,6 +346,23 @@ const Cart = ({ location, getLocation }) => {
   if (orderPlaced && orderDetails) {
     return <OrderSuccess orderDetails={orderDetails} onContinueShopping={handleContinueShopping} />;
   }
+
+  // Empty Cart SVG Icon
+  const EmptyCartIcon = () => (
+    <svg 
+      className="w-48 h-48 text-gray-300 mx-auto" 
+      fill="none" 
+      stroke="currentColor" 
+      viewBox="0 0 24 24"
+    >
+      <path 
+        strokeLinecap="round" 
+        strokeLinejoin="round" 
+        strokeWidth={1} 
+        d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" 
+      />
+    </svg>
+  );
 
   return (
     <div className="mt-4 sm:mt-6 lg:mt-10 px-3 sm:px-4 lg:px-0 max-w-6xl mx-auto mb-5">
@@ -640,21 +655,17 @@ const Cart = ({ location, getLocation }) => {
       ) : (
         // Empty Cart State
         <div className="flex flex-col gap-4 sm:gap-6 justify-center items-center h-[50vh] sm:h-[60vh] lg:h-[70vh] text-center px-4">
-  <h1 className="text-red-500/80 font-bold text-2xl sm:text-3xl md:text-4xl lg:text-5xl">
-    Oh no! Your cart is empty
-  </h1>
-  <img
-    src={emptyCart}
-    alt="Empty cart"
-    className="w-[250px] sm:w-[250px] md:w-[250px] lg:w-[250px] mx-auto"
-  />
-  <button
-    onClick={() => navigate("/products")}
-    className="bg-red-500 text-white px-4 sm:px-6 py-2 sm:py-3 rounded-md cursor-pointer font-semibold hover:bg-red-600 transition-colors text-sm sm:text-base w-full max-w-xs"
-  >
-    Continue Shopping
-  </button>
-</div>
+          <h1 className="text-red-500/80 font-bold text-2xl sm:text-3xl md:text-4xl lg:text-5xl">
+            Oh no! Your cart is empty
+          </h1>
+          <EmptyCartIcon />
+          <button
+            onClick={() => navigate("/products")}
+            className="bg-red-500 text-white px-4 sm:px-6 py-2 sm:py-3 rounded-md cursor-pointer font-semibold hover:bg-red-600 transition-colors text-sm sm:text-base w-full max-w-xs"
+          >
+            Continue Shopping
+          </button>
+        </div>
       )}
     </div>
   );

@@ -57,8 +57,6 @@ const SingleProduct = () => {
 
     addToCart(singleProduct, selectedSize, quantity);
     
-    // Show success feedback
-    alert(`Added ${quantity} ${quantity > 1 ? 'items' : 'item'} to cart!`);
     
     // Optional: Reset quantity after adding to cart
     setQuantity(1);

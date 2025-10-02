@@ -113,7 +113,7 @@ const FilterSection = ({
         </button>
       </div>
     </div>
-  );s
+  );
 };
 
 export default FilterSection;
